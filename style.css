@@ -1583,6 +1583,7 @@ html[data-theme="dark"] .art-orbit::after {
   overflow: visible;
   animation: none;
 }
+.hero-art::after { content: none !important; display: none !important; }
 .art-system {
   position: relative;
   width: min(100%, 600px);
@@ -1692,7 +1693,7 @@ html[data-theme="dark"] .ring-one { --ring-color: #C83E7B; }
 html[data-theme="dark"] .ring-two { --ring-color: #2F4F3E; }
 html[data-theme="dark"] .ring-three { --ring-color: #8EC5B6; }
 html[data-theme="dark"] .ring-four { --ring-color: #FAF8F5; }
-html[data-theme="dark"] .ring-five { --ring-color: #B7D8C8; }
+html[data-theme="dark"] .ring-five { --ring-color: #E7CFD7; }
 @media (max-width: 760px) {
   .art-system { width: 100%; height: 310px; }
   .art-ring { --ring-width: 440px; --ring-height: 176px; }
