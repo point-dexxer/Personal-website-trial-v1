@@ -1573,3 +1573,146 @@ html[data-theme="dark"] .art-orbit::after {
   .hero-art { animation: none; }
   .art-orbit { animation: none; }
 }
+
+
+/* Five independently revolving Saturn rings around one floating carousel system.
+   Ring colours intentionally use the opposite theme's palette for strong contrast. */
+.hero-art {
+  perspective: 1100px;
+  isolation: isolate;
+  overflow: visible;
+  animation: none;
+}
+.hero-art::after { content: none !important; display: none !important; }
+.art-system {
+  position: relative;
+  width: min(100%, 600px);
+  height: 330px;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: orb-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+.art-stage {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  animation: none !important;
+}
+.art-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.art-rings-front { z-index: 3; }
+.art-ring {
+  --ring-width: 540px;
+  --ring-height: 210px;
+  --ring-tilt: 62deg;
+  --ring-duration: 30s;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ring-width);
+  height: var(--ring-height);
+  border: 3px solid var(--ring-color);
+  border-radius: 50%;
+  opacity: .94;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(var(--ring-tilt));
+  animation: ring-revolve var(--ring-duration) linear infinite;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ring-color) 35%, transparent));
+}
+.art-ring.ring-arc {
+  border: 0;
+  background: conic-gradient(
+    from var(--arc-start, 0deg),
+    transparent 0deg 24deg,
+    var(--ring-color) 24deg 154deg,
+    transparent 154deg 205deg,
+    var(--ring-color) 205deg 302deg,
+    transparent 302deg 360deg
+  );
+  -webkit-mask: radial-gradient(ellipse, transparent 0 55%, #000 56% 59%, transparent 60%);
+  mask: radial-gradient(ellipse, transparent 0 55%, #000 56% 59%, transparent 60%);
+}
+.ring-one {
+  --ring-color: #F4A6C1;
+  --ring-width: 550px;
+  --ring-height: 220px;
+  --ring-tilt: 62deg;
+  --ring-duration: 34s;
+}
+.ring-two {
+  --ring-color: #FFD6E5;
+  --ring-width: 500px;
+  --ring-height: 190px;
+  --ring-tilt: 69deg;
+  --ring-duration: 27s;
+  --arc-start: 38deg;
+  animation-direction: reverse;
+}
+.ring-three {
+  --ring-color: #E2E8F0;
+  --ring-width: 450px;
+  --ring-height: 175px;
+  --ring-tilt: 56deg;
+  --ring-duration: 23s;
+}
+.ring-four {
+  --ring-color: #D979A5;
+  --ring-width: 590px;
+  --ring-height: 235px;
+  --ring-tilt: 65deg;
+  --ring-duration: 39s;
+  --arc-start: 112deg;
+  animation-direction: reverse;
+}
+.ring-five {
+  --ring-color: #FFE0EB;
+  --ring-width: 405px;
+  --ring-height: 155px;
+  --ring-tilt: 72deg;
+  --ring-duration: 19s;
+}
+@keyframes ring-revolve {
+  from { transform: translate(-50%, -50%) rotateX(var(--ring-tilt)) rotateZ(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(var(--ring-tilt)) rotateZ(360deg); }
+}
+/* Day mode borrows the vivid Midnight Sakura night accents. */
+html:not([data-theme="dark"]) .ring-one { --ring-color: #F4A6C1; }
+html:not([data-theme="dark"]) .ring-two { --ring-color: #FFD6E5; }
+html:not([data-theme="dark"]) .ring-three { --ring-color: #E2E8F0; }
+html:not([data-theme="dark"]) .ring-four { --ring-color: #D979A5; }
+html:not([data-theme="dark"]) .ring-five { --ring-color: #FFE0EB; }
+/* Night mode borrows the botanical daytime palette. */
+html[data-theme="dark"] .ring-one { --ring-color: #C83E7B; }
+html[data-theme="dark"] .ring-two { --ring-color: #2F4F3E; }
+html[data-theme="dark"] .ring-three { --ring-color: #8EC5B6; }
+html[data-theme="dark"] .ring-four { --ring-color: #FAF8F5; }
+html[data-theme="dark"] .ring-five { --ring-color: #E7CFD7; }
+@media (max-width: 760px) {
+  .art-system { width: 100%; height: 310px; }
+  .art-ring { --ring-width: 440px; --ring-height: 176px; }
+  .ring-one { --ring-width: 450px; --ring-height: 180px; }
+  .ring-two { --ring-width: 410px; --ring-height: 164px; }
+  .ring-three { --ring-width: 370px; --ring-height: 148px; }
+  .ring-four { --ring-width: 480px; --ring-height: 192px; }
+  .ring-five { --ring-width: 335px; --ring-height: 134px; }
+}
+@media (max-width: 480px) {
+  .art-system { height: 285px; }
+  .art-ring { --ring-width: 390px; --ring-height: 156px; }
+  .ring-one { --ring-width: 400px; --ring-height: 160px; }
+  .ring-two { --ring-width: 365px; --ring-height: 146px; }
+  .ring-three { --ring-width: 330px; --ring-height: 132px; }
+  .ring-four { --ring-width: 425px; --ring-height: 170px; }
+  .ring-five { --ring-width: 300px; --ring-height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-system { animation: none; }
+  .art-ring { animation: none; }
+}
