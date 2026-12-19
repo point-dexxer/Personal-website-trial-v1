@@ -1441,7 +1441,10 @@ html[data-theme="dark"] #game-background {
 
 /* Keep actual media and controls distinct; only the large content panels go away. */
 
-/* Crisp text treatment: remove soft glow and use a single hard offset in both themes. */
+/* Soft, solid text shadow using slightly deepened palette colours. */
 body * {
-  text-shadow: 1px 1px 0 rgba(0,0,0,.32) !important;
+  text-shadow: 0 2px 4px rgba(47,79,62,.38) !important;
+}
+html[data-theme="dark"] body * {
+  text-shadow: 0 2px 4px rgba(255,214,229,.36) !important;
 }
