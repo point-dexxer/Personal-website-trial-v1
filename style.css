@@ -1441,3 +1441,7 @@ html[data-theme="dark"] #game-background {
 
 /* Keep actual media and controls distinct; only the large content panels go away. */
 
+/* Crisp text treatment: remove soft glow and use a single hard offset in both themes. */
+body * {
+  text-shadow: 1px 1px 0 rgba(0,0,0,.32) !important;
+}
